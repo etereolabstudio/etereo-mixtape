@@ -151,19 +151,26 @@ body.is-demo #hero{padding-top:126px}
 .player-deck{
   position:relative;z-index:2;
   background:
-    repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),
-    linear-gradient(175deg,#302C3A 0%,#1C1924 22%,#110F16 78%,#0B0A0F 100%);
-  border-radius:16px;padding:18px 16px 22px;max-width:410px;width:100%;
+    radial-gradient(320px circle at var(--gx,50%) var(--gy,18%),rgba(255,255,255,.065),transparent 65%),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px),
+    linear-gradient(175deg,#332F3E 0%,#1E1B27 22%,#110F16 78%,#0A090E 100%);
+  border-radius:16px;padding:16px 16px 22px;max-width:414px;width:100%;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.16),
-    inset 0 -2px 6px rgba(0,0,0,.85),
-    0 34px 70px rgba(0,0,0,.72),
-    0 12px 24px rgba(0,0,0,.5),
-    0 0 calc(24px + (42px * var(--audio-peak,0))) rgba(221,142,92,calc(.06 + (.24 * var(--audio-peak,0))));
-  border:1px solid rgba(237,230,214,.14);
-  display:flex;flex-direction:column;gap:14px;
+    inset 0 1px 0 rgba(255,255,255,.18),
+    inset 0 -2px 6px rgba(0,0,0,.88),
+    0 34px 74px rgba(0,0,0,.74),
+    0 12px 24px rgba(0,0,0,.52),
+    0 0 calc(24px + (44px * var(--audio-peak,0))) rgba(221,142,92,calc(.06 + (.26 * var(--audio-peak,0))));
+  border:1px solid rgba(237,230,214,.16);
+  display:flex;flex-direction:column;gap:13px;
   transition:box-shadow .16s ease;
 }
+.deck-faceplate-bar{
+  position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;
+  padding:0 14px;font-family:'Space Mono',monospace;font-size:7px;letter-spacing:1.8px;
+  text-transform:uppercase;color:rgba(237,230,214,.38);
+}
+.deck-faceplate-bar strong{color:rgba(221,142,92,.72);font-weight:700}
 .player-deck:before,.player-deck:after{
   content:"";position:absolute;left:10px;right:10px;height:5px;pointer-events:none;z-index:4;
   background:
@@ -191,9 +198,10 @@ body.is-demo #hero{padding-top:126px}
   border-radius:7px;padding:12px;
   box-shadow:0 8px 18px rgba(0,0,0,.85),inset 0 1px 1px rgba(255,255,255,.14),inset 0 -1px 2px rgba(0,0,0,.6);
   border:1px solid rgba(0,0,0,.65);display:flex;flex-direction:column;gap:9px;position:relative;z-index:1;
-  transition:transform .42s cubic-bezier(.22,1,.36,1);
+  transform-style:preserve-3d;
+  transition:transform .52s cubic-bezier(.22,1,.36,1),filter .3s ease;
 }
-.cassette.flipping{transform:scale(.97) rotateX(14deg)}
+.cassette.flipping{transform:perspective(700px) rotateX(180deg) scale(.94);filter:brightness(1.12)}
 
 .cassette-label{
   background:
@@ -256,26 +264,47 @@ body.is-demo #hero{padding-top:126px}
   border:3.5px solid #E5DFD3;box-shadow:0 2px 8px rgba(0,0,0,.65),inset 0 0 4px rgba(0,0,0,.4);
 }
 .reel:after{content:'';position:absolute;inset:26%;border-radius:50%;background:#0a090d;border:1px solid rgba(255,255,255,.16)}
-.reel.spinning{animation:reel-spin 1.85s linear infinite}
+.reel.spinning{animation:reel-spin 1.95s linear infinite}
+#reel-right.spinning{animation:reel-spin 1.52s linear infinite}
 @keyframes reel-spin{to{transform:rotate(360deg)}}
 .tape-strip{
   position:absolute;bottom:-2px;left:0;right:0;height:10px;z-index:3;
-  background:linear-gradient(180deg,#15100d 0%,#362217 50%,#070403 100%);
-  box-shadow:0 -2px 6px rgba(0,0,0,.9);border-top:1px solid rgba(221,142,92,.14);transition:transform .18s;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,220,180,.07) 0 3px,transparent 3px 11px),
+    linear-gradient(180deg,#15100d 0%,#3a2418 50%,#070403 100%);
+  background-size:28px 100%,100% 100%;
+  box-shadow:0 -2px 6px rgba(0,0,0,.9);border-top:1px solid rgba(221,142,92,.18);transition:transform .18s;
 }
+.engaged .tape-strip{transform:translateY(-4px);animation:tapeGlide .55s linear infinite}
+@keyframes tapeGlide{from{background-position:0 0,0 0}to{background-position:28px 0,0 0}}
 .magnetic-head{
   position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);width:50px;height:28px;z-index:4;
   border-radius:4px 4px 0 0;
-  background:linear-gradient(90deg,#3d3b42 0%,#b8b2a6 18%,#5b5761 50%,#b8b2a6 82%,#3d3b42 100%);
-  box-shadow:inset 0 2px 2px rgba(255,255,255,.65),0 -2px 12px rgba(0,0,0,.92),0 0 0 1px #111;
-  transition:transform .24s cubic-bezier(.34,1.56,.64,1);
+  background:linear-gradient(90deg,#3d3b42 0%,#c7c0b4 18%,#5b5761 50%,#c7c0b4 82%,#3d3b42 100%);
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.72),0 -2px 12px rgba(0,0,0,.92),0 0 0 1px #111;
+  transition:transform .26s cubic-bezier(.34,1.56,.64,1);
 }
 .magnetic-head:after{
   content:'';position:absolute;top:4px;left:50%;transform:translateX(-50%);
   width:24px;height:8px;background:#0e0d12;border-radius:2px;box-shadow:inset 0 1px 3px rgba(0,0,0,.95);
 }
+.pinch-assembly{
+  position:absolute;bottom:-26px;right:24%;z-index:4;display:flex;align-items:center;gap:4px;
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1) .04s;
+}
+.pinch-roller{
+  width:15px;height:15px;border-radius:50%;
+  background:radial-gradient(circle,#7c7670 0 28%,#18161a 30% 62%,#2c2930 64% 100%);
+  border:1.5px solid #09080b;box-shadow:0 2px 5px rgba(0,0,0,.9);
+}
+.capstan{
+  width:5px;height:5px;border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,#9e978e 65%,#3b3733 100%);
+  box-shadow:0 0 4px rgba(255,255,255,.45);
+}
 .engaged .magnetic-head{transform:translateX(-50%) translateY(-22px)}
-.engaged .tape-strip{transform:translateY(-4px)}
+.engaged .pinch-assembly{transform:translateY(-22px)}
+.engaged .pinch-roller{animation:reel-spin .75s linear infinite}
 
 /* PANTALLA VFD OLED — NOTA DE VOZ REAL */
 .digital-display{
@@ -346,6 +375,12 @@ body.is-demo #hero{padding-top:126px}
 .vu-led.on[data-color=green]{background:var(--retro-green);box-shadow:0 0 8px rgba(52,211,153,.8)}
 .vu-led.on[data-color=yellow]{background:var(--retro-yellow);box-shadow:0 0 8px rgba(251,191,36,.85)}
 .vu-led.on[data-color=red]{background:var(--retro-red);box-shadow:0 0 10px rgba(248,113,113,.9)}
+.vu-led.peak{background:var(--accent)!important;box-shadow:0 0 10px rgba(221,142,92,.95)!important}
+.tape-counter-pill{
+  font-family:'Space Mono',monospace;font-size:8px;letter-spacing:1.4px;
+  padding:2px 6px;border-radius:2px;background:rgba(221,142,92,.1);
+  border:1px solid rgba(221,142,92,.24);color:var(--accent);font-variant-numeric:tabular-nums;
+}
 .vu-scale{
   display:flex;justify-content:space-between;margin-top:4px;padding:0 2px;
   font-family:'Space Mono',monospace;font-size:7px;letter-spacing:.8px;
@@ -372,7 +407,12 @@ body.is-demo #hero{padding-top:126px}
 .btn-led{width:18px;height:3px;border-radius:99px;background:#121017;box-shadow:inset 0 1px 2px rgba(0,0,0,.9);transition:background .2s,box-shadow .2s}
 .stop-btn .btn-led{background:rgba(221,142,92,.22)}
 .play-btn{color:var(--text)}
-.play-btn.playing{border-top-color:rgba(221,142,92,.72);color:var(--text)}
+.play-btn.playing{
+  transform:translateY(2px);
+  box-shadow:0 2px 0 #07060A,0 4px 10px rgba(0,0,0,.65),inset 0 2px 6px rgba(0,0,0,.55);
+  background:linear-gradient(180deg,#201C29 0%,#262230 100%);
+  border-top-color:rgba(221,142,92,.78);color:var(--text);
+}
 .play-btn.playing .btn-led{background:var(--accent);box-shadow:0 0 10px var(--accent),0 0 16px rgba(221,142,92,.7)}
 .side-btn.side-b .btn-led{background:var(--accent);box-shadow:0 0 8px var(--accent)}
 .btn-content{display:flex;align-items:center;gap:6px}
@@ -678,6 +718,10 @@ footer{
       </div>
 
       <div class="player-deck" id="mixtapeDeck">
+        <div class="deck-faceplate-bar">
+          <span>ETÉREO · MODEL T-01</span>
+          <strong>CrO₂ · HIGH BIAS</strong>
+        </div>
         <div class="cassette-compartment" id="compartment">
           <div class="cassette" id="cassetteBody">
             <div class="cassette-label">
@@ -698,6 +742,10 @@ footer{
                 </div>
                 <div class="tape-strip"></div>
                 <div class="magnetic-head"></div>
+                <div class="pinch-assembly" aria-hidden="true">
+                  <span class="capstan"></span>
+                  <span class="pinch-roller"></span>
+                </div>
               </div>
             </div>
           </div>
@@ -706,7 +754,7 @@ footer{
         <div class="digital-display" id="display-screen">
           <div class="status-text mono">
             <span id="voiceState"><span class="accent">Nota de voz lista.</span></span>
-            <span class="status-tag" id="deckBadgeRight">ANTES DE LA MÚSICA</span>
+            <span class="tape-counter-pill" id="tapeCounter">CNT 000</span>
           </div>
 
           <div class="voice-wave-box" id="voiceWave" title="Haz clic para adelantar o retroceder">
@@ -964,6 +1012,16 @@ footer{
   const voiceSub = qs('#voiceSub');
   const voiceElapsed = qs('#voiceElapsed');
   const voiceTime = qs('#voiceTime');
+  const tapeCounter = qs('#tapeCounter');
+  const deckEl = qs('#mixtapeDeck');
+
+  if (deckEl && window.matchMedia?.('(pointer: fine)').matches) {
+    deckEl.addEventListener('pointermove', e => {
+      const r = deckEl.getBoundingClientRect();
+      deckEl.style.setProperty('--gx', `${(((e.clientX - r.left) / r.width) * 100).toFixed(1)}%`);
+      deckEl.style.setProperty('--gy', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
+    });
+  }
 
   const trackList = qs('#trackList');
   const sideTitle = qs('#sideTitle');
@@ -1008,6 +1066,8 @@ footer{
   let clickCtx = null;
   let rafId = 0;
   let smoothedPeak = 0;
+  let peakHoldLed = -1;
+  let peakHoldUntil = 0;
   let prevLedCount = 0;
   let frameNo = 0;
   let bars = [];
@@ -1112,6 +1172,7 @@ footer{
     document.documentElement.style.setProperty('--tape-progress', p.toFixed(4));
     if (voiceElapsed) voiceElapsed.textContent = fmt(current);
     if (voiceTime && duration > 0) voiceTime.textContent = fmt(duration);
+    if (tapeCounter) tapeCounter.textContent = `CNT ${String(Math.floor(p * 180)).padStart(3, '0')}`;
 
     const activeCount = Math.floor(p * bars.length);
     bars.forEach((b, i) => b.classList.toggle('active', i < activeCount));
@@ -1137,8 +1198,19 @@ footer{
 
     if ((frameNo++ & 1) === 0) {
       const leds = Math.min(10, Math.floor(smoothedPeak * 11));
-      if (leds !== prevLedCount) {
-        vuLeds.forEach((led, i) => led.classList.toggle('on', i < leds));
+      const now = performance.now();
+      if (leds - 1 >= peakHoldLed) {
+        peakHoldLed = leds - 1;
+        peakHoldUntil = now + 420;
+      } else if (now > peakHoldUntil && peakHoldLed >= 0) {
+        peakHoldLed--;
+        peakHoldUntil = now + 90;
+      }
+      if (leds !== prevLedCount || peakHoldLed >= 0) {
+        vuLeds.forEach((led, i) => {
+          led.classList.toggle('on', i < leds);
+          led.classList.toggle('peak', i === peakHoldLed && i >= leds);
+        });
         prevLedCount = leds;
       }
     }
@@ -1170,9 +1242,10 @@ footer{
     } else {
       cancelAnimationFrame(rafId);
       smoothedPeak = 0;
+      peakHoldLed = -1;
       prevLedCount = 0;
       document.documentElement.style.setProperty('--audio-peak', '0');
-      vuLeds.forEach(led => led.classList.remove('on'));
+      vuLeds.forEach(led => { led.classList.remove('on'); led.classList.remove('peak'); });
       paintPlaybackUI();
     }
   }
