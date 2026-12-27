@@ -124,49 +124,218 @@ main{position:relative;min-height:100vh}
 }
 
 .stage{
-  position:relative;width:min(94vw,880px);max-width:100%;height:min(59vw,520px);min-height:320px;
-  margin-top:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  position:relative;width:min(94vw,660px);max-width:100%;
+  padding:28px 18px 34px;margin-top:14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
 }
 .stage:before{
-  content:"";position:absolute;inset:8% 12%;z-index:0;pointer-events:none;border-radius:50%;
-  background:radial-gradient(ellipse at 50% 50%,rgba(221,142,92,.16) 0%,rgba(139,132,163,.08) 42%,transparent 72%);
-  filter:blur(26px);transition:opacity .7s ease,transform .7s ease;opacity:.85;
+  content:"";position:absolute;inset:-4% 6%;z-index:0;pointer-events:none;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 48%,rgba(221,142,92,.2) 0%,rgba(139,132,163,.1) 42%,transparent 72%);
+  filter:blur(32px);transition:opacity .7s ease,transform .7s ease;opacity:.9;
 }
-body.voice-playing .stage:before{opacity:1;transform:scale(1.07)}
-#scene{position:absolute;inset:0;z-index:1;cursor:grab;overflow:hidden}
-#scene canvas{display:block;max-width:100%!important;height:auto!important}
-#scene:active{cursor:grabbing}
-.stage-frame{
-  position:absolute;inset:0;z-index:3;pointer-events:none;
-  border:1px solid rgba(237,230,214,.055);
+body.voice-playing .stage:before{opacity:1;transform:scale(1.09)}
+
+/* TACTILE 3D-FLIP PERSONALIZED PHYSICAL CASSETTE */
+.mx-scene{
+  position:relative;z-index:2;width:min(88vw,430px);aspect-ratio:100.4 / 63.8;
+  perspective:1400px;cursor:pointer;user-select:none;
+}
+.mx-tilt{
+  width:100%;height:100%;transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .28s cubic-bezier(.16,1,.3,1);
+  animation:mxFloat 6.5s ease-in-out infinite;
+}
+@keyframes mxFloat{
+  0%,100%{translate:0 0}
+  50%{translate:0 -6px}
+}
+.mx-card{
+  position:relative;width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.22,1,.36,1);
+}
+.mx-card.is-side-b{transform:rotateY(180deg)}
+
+.mx-face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:14px;padding:12px 14px 10px;
   background:
-    linear-gradient(var(--accent),var(--accent)) 0 0/12px 1px no-repeat,
-    linear-gradient(var(--accent),var(--accent)) 0 0/1px 12px no-repeat,
-    linear-gradient(var(--accent),var(--accent)) 100% 0/12px 1px no-repeat,
-    linear-gradient(var(--accent),var(--accent)) 100% 0/1px 12px no-repeat,
-    linear-gradient(var(--accent),var(--accent)) 0 100%/12px 1px no-repeat,
-    linear-gradient(var(--accent),var(--accent)) 0 100%/1px 12px no-repeat,
-    linear-gradient(var(--accent),var(--accent)) 100% 100%/12px 1px no-repeat,
-    linear-gradient(var(--accent),var(--accent)) 100% 100%/1px 12px no-repeat;
-  opacity:.72;
+    repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),
+    linear-gradient(168deg,#2F2B38 0%,#1E1B24 38%,#141219 100%);
+  border:1px solid rgba(237,230,214,.16);
+  box-shadow:
+    0 34px 70px rgba(0,0,0,.72),
+    0 10px 24px rgba(0,0,0,.5),
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -2px 5px rgba(0,0,0,.8);
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;
 }
+.mx-face-b{transform:rotateY(180deg)}
+
+/* Recessed cassette corner screws */
+.mx-screws{
+  position:absolute;inset:7px;pointer-events:none;z-index:4;
+  background:
+    radial-gradient(circle at 4px 4px,rgba(237,230,214,.28) 0 1.6px,#0b0a0e 1.7px 3.2px,transparent 3.4px),
+    radial-gradient(circle at calc(100% - 4px) 4px,rgba(237,230,214,.28) 0 1.6px,#0b0a0e 1.7px 3.2px,transparent 3.4px),
+    radial-gradient(circle at 4px calc(100% - 4px),rgba(237,230,214,.28) 0 1.6px,#0b0a0e 1.7px 3.2px,transparent 3.4px),
+    radial-gradient(circle at calc(100% - 4px) calc(100% - 4px),rgba(237,230,214,.28) 0 1.6px,#0b0a0e 1.7px 3.2px,transparent 3.4px);
+}
+
+/* Dynamic custom archival paper label */
+.mx-label{
+  position:relative;z-index:2;flex:1;margin:3px 6px 0;border-radius:6px;
+  padding:11px 14px 9px;display:flex;flex-direction:column;justify-content:space-between;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%,rgba(255,252,244,.65),transparent 70%),
+    linear-gradient(165deg,#F2EBDC 0%,#E2D7C1 100%);
+  color:#1E1A15;border:1px solid rgba(27,25,18,.15);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 2px 8px rgba(0,0,0,.42);
+  overflow:hidden;transition:background .35s ease,color .35s ease,border-color .35s ease;
+}
+.mx-label:before{
+  content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:linear-gradient(90deg,#DD8E5C,#C97440 55%,#8B84A3);
+}
+/* Customizable label themes (future-proofed for customer customization!) */
+.mx-card[data-label-theme="ocaso"] .mx-label{
+  background:radial-gradient(ellipse 90% 70% at 20% 0%,rgba(221,142,92,.32),transparent 65%),linear-gradient(160deg,#231D29 0%,#15121B 100%);
+  color:#EDE6D6;border-color:rgba(221,142,92,.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 10px rgba(0,0,0,.55);
+}
+.mx-card[data-label-theme="nocturno"] .mx-label{
+  background:radial-gradient(ellipse 85% 65% at 80% 10%,rgba(139,132,163,.32),transparent 62%),linear-gradient(165deg,#171A26 0%,#0E1018 100%);
+  color:#EDE6D6;border-color:rgba(139,132,163,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 2px 10px rgba(0,0,0,.55);
+}
+.mx-card[data-label-theme="nocturno"] .mx-label:before{
+  background:linear-gradient(90deg,#8B84A3,#EDE6D6 55%,#DD8E5C);
+}
+
+.mx-label-top{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font:700 7.5px 'Space Mono','DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;
+  opacity:.72;padding-top:2px;
+}
+.mx-side-pill{
+  padding:2px 6px;border-radius:2px;background:#1E1A15;color:#F2EBDC;font-size:7px;letter-spacing:.16em;
+}
+.mx-card[data-label-theme="ocaso"] .mx-side-pill,
+.mx-card[data-label-theme="nocturno"] .mx-side-pill{background:var(--accent);color:#121016}
+
+.mx-label-main{
+  text-align:left;margin:4px 0 3px;display:flex;flex-direction:column;gap:2px;
+}
+.mx-label-title{
+  font:500 clamp(17px,4.2vw,23px)/1.06 'Playfair Display',serif;font-style:italic;
+  letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.mx-label-sub{
+  font:400 7.5px 'Space Mono','DM Mono',monospace;letter-spacing:.11em;text-transform:uppercase;opacity:.68;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+/* Smoked acrylic tape window with real spinning reels */
+.mx-window{
+  position:relative;height:52px;margin:4px 16px 2px;border-radius:8px;
+  background:radial-gradient(ellipse 75% 65% at 50% 50%,#120F18 0%,#050408 100%);
+  border:1px solid rgba(27,25,18,.35);
+  box-shadow:inset 0 4px 12px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.35);
+  display:flex;align-items:center;justify-content:center;gap:52px;overflow:hidden;
+}
+body.voice-playing .mx-window{
+  box-shadow:inset 0 4px 12px rgba(0,0,0,.9),inset 0 0 18px rgba(221,142,92,.28),0 1px 0 rgba(255,255,255,.35);
+}
+.mx-window:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(112deg,transparent 35%,rgba(255,255,255,.07) 48%,transparent 58%);
+}
+.mx-spool{
+  position:relative;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;
+}
+.mx-spool:before{
+  content:"";position:absolute;inset:-14px;border-radius:50%;
+  background:repeating-radial-gradient(circle,#19100B 0,#2A1B12 1.4px,#0D0806 2.6px);
+  box-shadow:0 0 0 1px rgba(221,142,92,.14);
+}
+.mx-spool.right:before{inset:-9px}
+.mx-hub{
+  position:relative;z-index:2;width:28px;height:28px;border-radius:50%;
+  background:radial-gradient(circle,#0F0D14 22%,transparent 24%),repeating-conic-gradient(from 0deg,transparent 0 36deg,#ECE6D8 36deg 60deg);
+  border:3px solid #ECE6D8;box-shadow:0 2px 6px rgba(0,0,0,.7);
+}
+body.voice-playing .mx-hub{animation:mxSpin 2s linear infinite}
+@keyframes mxSpin{to{transform:rotate(360deg)}}
+.mx-window-ticks{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;
+  width:24px;height:14px;border-top:1px dashed rgba(237,230,214,.22);border-bottom:1px dashed rgba(237,230,214,.22);
+}
+
+.mx-label-tracks-b{
+  margin:4px 0 2px;display:flex;flex-direction:column;gap:3px;text-align:left;
+  font:400 8px/1.35 'Space Mono','DM Mono',monospace;letter-spacing:.05em;
+}
+.mx-label-tracks-b div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.84}
+.mx-label-tracks-b span{color:#B86A3B;margin-right:6px;font-weight:700}
+.mx-card[data-label-theme="ocaso"] .mx-label-tracks-b span,
+.mx-card[data-label-theme="nocturno"] .mx-label-tracks-b span{color:var(--accent)}
+
+/* Physical bottom trapezoid bridge */
+.mx-bridge{
+  position:relative;z-index:2;width:66%;height:28px;margin:8px auto 0;
+  border-radius:6px 6px 2px 2px;
+  background:linear-gradient(180deg,#25212E 0%,#141219 100%);
+  border:1px solid rgba(237,230,214,.12);border-bottom:none;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.75);
+  display:flex;align-items:center;justify-content:center;gap:28px;
+}
+.mx-hole{
+  width:9px;height:9px;border-radius:50%;background:#070609;
+  border:1px solid rgba(237,230,214,.16);box-shadow:inset 0 2px 4px #000;
+}
+.mx-hole.sq{width:7px;height:7px;border-radius:2px}
+
+.mx-controls-bar{
+  position:relative;z-index:3;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;
+}
+.mx-flip-pill{
+  padding:6px 12px;border-radius:99px;border:1px solid rgba(237,230,214,.16);
+  background:rgba(18,16,24,.78);color:var(--muted);cursor:pointer;
+  font:400 8px 'Space Mono','DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;
+  transition:border-color .22s ease,color .22s ease;
+}
+.mx-flip-pill:hover{border-color:var(--accent);color:var(--accent)}
+
+.mx-theme-picker{
+  display:none;align-items:center;gap:7px;padding:4px 10px;border-radius:99px;
+  border:1px solid rgba(237,230,214,.1);background:rgba(18,16,24,.68);
+}
+body.is-demo .mx-theme-picker{display:inline-flex}
+.mx-theme-picker small{
+  font:400 7.5px 'Space Mono','DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:2px;
+}
+.mx-swatch{
+  width:15px;height:15px;border-radius:50%;cursor:pointer;border:1.5px solid rgba(237,230,214,.3);
+  transition:transform .2s ease,border-color .2s ease;
+}
+.mx-swatch:hover{transform:scale(1.15)}
+.mx-swatch.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(221,142,92,.35)}
+.mx-swatch[data-theme="papel"]{background:linear-gradient(135deg,#F2EBDC,#D8CBB1)}
+.mx-swatch[data-theme="ocaso"]{background:linear-gradient(135deg,#DD8E5C,#1C1724)}
+.mx-swatch[data-theme="nocturno"]{background:linear-gradient(135deg,#8B84A3,#101320)}
+
 .stage:after{
-  content:"";position:absolute;width:54%;height:10%;left:23%;bottom:8%;
-  background:radial-gradient(ellipse,rgba(0,0,0,.84) 0%,transparent 75%);
-  filter:blur(22px);border-radius:50%;pointer-events:none;
+  content:"";position:absolute;width:62%;height:26px;left:19%;bottom:54px;z-index:1;
+  background:radial-gradient(ellipse,rgba(0,0,0,.78) 0%,transparent 75%);
+  filter:blur(16px);border-radius:50%;pointer-events:none;
 }
 .hint{
-  position:absolute;left:0;right:0;bottom:8px;z-index:4;text-align:center;
-  font:400 7.5px 'Space Mono','DM Mono',monospace;letter-spacing:.18em;
-  text-transform:uppercase;color:rgba(237,230,214,.55);
+  position:relative;z-index:4;text-align:center;
+  font:400 7.5px 'Space Mono','DM Mono',monospace;letter-spacing:.16em;
+  text-transform:uppercase;color:rgba(237,230,214,.5);
 }
-.stage-telemetry{
-  position:absolute;z-index:4;pointer-events:none;
-  font:400 7px 'Space Mono','DM Mono',monospace;letter-spacing:.18em;text-transform:uppercase;
-  color:rgba(237,230,214,.36);
-}
-.stage-telemetry.tl{top:10px;left:14px}
-.stage-telemetry.tr{top:10px;right:14px;color:rgba(221,142,92,.62)}
 .start-button:before{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.22) 50%,transparent 75%);
@@ -627,7 +796,10 @@ footer{
   .wordmark small{display:none}
   .edition{font-size:7px}
   #hero{padding:84px 12px 46px}
-  .stage{width:100%;height:72vw;min-height:300px}
+  .stage{width:100%;padding:18px 8px 24px}
+  .mx-window{height:44px;gap:38px;margin:4px 10px 2px}
+  .mx-hub{width:24px;height:24px}
+  .mx-bridge{height:22px;gap:20px}
   .ritual{width:calc(100% - 24px);grid-template-columns:repeat(2,1fr);margin-top:8px}
   .ritual-item:nth-child(2){border-right:0}
   .ritual-item:nth-child(-n+2){border-bottom:1px solid rgba(237,230,214,.06)}
@@ -711,13 +883,6 @@ footer{
 }
 
 </style>
-
-<script type="importmap">
-{"imports":{
-  "three":"https://unpkg.com/three@0.164.1/build/three.module.js",
-  "three/addons/":"https://unpkg.com/three@0.164.1/examples/jsm/"
-}}
-</script>
 </head>
 
 <body>
@@ -770,11 +935,77 @@ footer{
     </div>
 
     <div class="stage">
-      <div id="scene"></div>
-      <div class="stage-frame"></div>
-      <span class="stage-telemetry tl">SIDE A · 90 MIN</span>
-      <span class="stage-telemetry tr">HIGH BIAS · NFC</span>
-      <div class="hint">Tócala · gírala si quieres verla de cerca</div>
+      <div class="mx-scene" id="mxScene" role="button" tabindex="0" aria-label="Voltear cassette entre Side A y Side B">
+        <div class="mx-tilt" id="mxTilt">
+          <div class="mx-card" id="mxCard" data-label-theme="papel">
+            <!-- SIDE A -->
+            <div class="mx-face mx-face-a">
+              <div class="mx-screws" aria-hidden="true"></div>
+              <div class="mx-label">
+                <div class="mx-label-top">
+                  <span>ETÉREO · HIGH BIAS 90</span>
+                  <span id="cassetteFolioA">ET—MX—00127</span>
+                  <span class="mx-side-pill">SIDE A</span>
+                </div>
+                <div class="mx-label-main">
+                  <div class="mx-label-title" id="cassetteTitleA">Para Sofía.</div>
+                  <div class="mx-label-sub" id="cassetteSubA">6 canciones · 1 nota de voz · NFC</div>
+                </div>
+                <div class="mx-window" aria-hidden="true">
+                  <div class="mx-spool left"><div class="mx-hub"></div></div>
+                  <div class="mx-window-ticks"></div>
+                  <div class="mx-spool right"><div class="mx-hub"></div></div>
+                </div>
+              </div>
+              <div class="mx-bridge" aria-hidden="true">
+                <span class="mx-hole"></span>
+                <span class="mx-hole sq"></span>
+                <span class="mx-hole sq"></span>
+                <span class="mx-hole"></span>
+              </div>
+            </div>
+
+            <!-- SIDE B -->
+            <div class="mx-face mx-face-b">
+              <div class="mx-screws" aria-hidden="true"></div>
+              <div class="mx-label">
+                <div class="mx-label-top">
+                  <span>ETÉREO · LA OTRA CARA</span>
+                  <span id="cassetteFolioB">ET—MX—00127</span>
+                  <span class="mx-side-pill">SIDE B</span>
+                </div>
+                <div class="mx-label-tracks-b" id="cassetteTracksB">
+                  <div><span>01</span>Nothing's Gonna Hurt You Baby — Cigarettes After Sex</div>
+                  <div><span>02</span>Space Song — Beach House</div>
+                  <div><span>03</span>Young — Vacations</div>
+                </div>
+                <div class="mx-window" aria-hidden="true">
+                  <div class="mx-spool left"><div class="mx-hub"></div></div>
+                  <div class="mx-window-ticks"></div>
+                  <div class="mx-spool right"><div class="mx-hub"></div></div>
+                </div>
+              </div>
+              <div class="mx-bridge" aria-hidden="true">
+                <span class="mx-hole"></span>
+                <span class="mx-hole sq"></span>
+                <span class="mx-hole sq"></span>
+                <span class="mx-hole"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-controls-bar">
+        <button type="button" class="mx-flip-pill" id="heroFlipBtn">↻ Voltear a Side B</button>
+        <div class="mx-theme-picker" id="labelThemePicker" aria-label="Probar estilos de etiqueta personalizable">
+          <small>Etiqueta:</small>
+          <button type="button" class="mx-swatch active" data-theme="papel" title="Papel Crema" aria-label="Etiqueta Papel Crema"></button>
+          <button type="button" class="mx-swatch" data-theme="ocaso" title="Ocaso" aria-label="Etiqueta Ocaso"></button>
+          <button type="button" class="mx-swatch" data-theme="nocturno" title="Medianoche" aria-label="Etiqueta Medianoche"></button>
+        </div>
+      </div>
+      <div class="hint">Toca el cassette para voltearlo · tu etiqueta se personaliza con tu dedicatoria</div>
     </div>
 
     <div class="start-wrap">
@@ -1270,241 +1501,44 @@ footer{
 })();
 </script>
 
-<script type="module">
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-
+<script>
+(() => {
 /* =========================
-   3D CASSETTE — VERIFIED GLB
+   PERSONALIZED 3D-FLIP PHYSICAL CASSETTE
+   Instant load (<100ms), zero WebGL overhead, zero mobile scroll-hijack,
+   and 100% dynamic personalized labels (demo + real ?token= Mixtapes).
    ========================= */
 
-const host=document.getElementById('scene');
+const mxScene = document.getElementById('mxScene');
+const mxTilt = document.getElementById('mxTilt');
+const mxCard = document.getElementById('mxCard');
+const heroFlipBtn = document.getElementById('heroFlipBtn');
 
-const renderer=new THREE.WebGLRenderer({
-  antialias:true,
-  alpha:true,
-  powerPreference:'high-performance'
+if (mxScene && mxTilt && window.matchMedia?.('(pointer: fine)').matches) {
+  mxScene.addEventListener('pointermove', e => {
+    const r = mxScene.getBoundingClientRect();
+    const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+    mxTilt.style.setProperty('--ry', `${(nx * 7).toFixed(2)}deg`);
+    mxTilt.style.setProperty('--rx', `${(-ny * 6).toFixed(2)}deg`);
+  });
+  mxScene.addEventListener('pointerleave', () => {
+    mxTilt.style.setProperty('--ry', '0deg');
+    mxTilt.style.setProperty('--rx', '0deg');
+  });
+}
+
+document.querySelectorAll('#labelThemePicker .mx-swatch').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const theme = btn.dataset.theme || 'papel';
+    if (mxCard) mxCard.dataset.labelTheme = theme;
+    document.querySelectorAll('#labelThemePicker .mx-swatch').forEach(b =>
+      b.classList.toggle('active', b === btn)
+    );
+    clickSound(.4);
+  });
 });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.28;
-renderer.setSize(host.clientWidth,host.clientHeight);
-host.appendChild(renderer.domElement);
-
-const scene=new THREE.Scene();
-
-const camera=new THREE.PerspectiveCamera(32,host.clientWidth/host.clientHeight,.01,1000);
-camera.position.set(0,0,150);
-
-scene.add(new THREE.AmbientLight(0x8e8780,1.48));
-
-const key=new THREE.DirectionalLight(0xece4d4,2.65);
-key.position.set(55,82,112);
-scene.add(key);
-
-const fill=new THREE.DirectionalLight(0xa08e82,1.35);
-fill.position.set(-88,22,58);
-scene.add(fill);
-
-const rim=new THREE.DirectionalLight(0xdd8e5c,1.05);
-rim.position.set(78,-56,-92);
-scene.add(rim);
-
-const root=new THREE.Group();
-scene.add(root);
-
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;
-controls.dampingFactor=.085;
-controls.enablePan=false;
-controls.enableZoom=true;
-controls.zoomSpeed=.62;
-controls.rotateSpeed=.52;
-controls.minDistance=94;
-controls.maxDistance=185;
-controls.minPolarAngle=Math.PI*.14;
-controls.maxPolarAngle=Math.PI*.86;
-controls.target.set(0,0,0);
-controls.update();
-
-let model=null;
-let flipping=false;
-
-/* =========================
-   PHYSICAL LABELS — ETÉREO
-   The physical stickers are flat paper decals.
-   The cassette GLB has a dedicated recessed label bed on each face.
-   Source geometry (before the page scales the model):
-     label bed: X 8..96 mm, Y 16.5..57.5 mm
-     Side A bed: Z = 8.8 mm
-     Side B bed: Z = 3.8 mm
-   The sticker is fitted to that bed instead of floating over the shell.
-   ========================= */
-
-const labelLoader = new THREE.TextureLoader();
-let labelA = null;
-let labelB = null;
-let labelMeshA = null;
-let labelMeshB = null;
-
-function configureLabelTexture(texture){
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = Math.min(
-    renderer.capabilities.getMaxAnisotropy(),
-    8
-  );
-  texture.wrapS = THREE.ClampToEdgeWrapping;
-  texture.wrapT = THREE.ClampToEdgeWrapping;
-  texture.needsUpdate = true;
-}
-
-function createPhysicalLabel(texture, side){
-  configureLabelTexture(texture);
-
-  // Exact recessed label-bed dimensions measured from the supplied GLB.
-  const geometry = new THREE.PlaneGeometry(88.0, 41.0);
-
-  const material = new THREE.MeshStandardMaterial({
-    map: texture,
-    color: 0xffffff,
-    roughness: 0.92,
-    metalness: 0,
-    transparent: true,
-    alphaTest: 0.02,
-    depthWrite: false,
-    polygonOffset: true,
-    polygonOffsetFactor: -4,
-    polygonOffsetUnits: -4,
-    side: THREE.FrontSide
-  });
-
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.castShadow = false;
-  mesh.receiveShadow = false;
-
-  // Exact center of the recessed bed. The tiny offset is toward the
-  // viewer, just enough to prevent z-fighting without making the paper
-  // look like it is floating above the cassette.
-  mesh.position.set(52.0, 37.0, side === 'A' ? 8.88 : 3.72);
-
-  if(side === 'B'){
-    // The rear sticker is a physical label on the opposite face.
-    // Rotate the plane to face the rear camera. Do NOT mirror the PNG: 
-    // the supplied B artwork is already the final printable orientation.
-    mesh.rotation.y = Math.PI;
-  }
-
-  model.add(mesh);
-  return mesh;
-}
-
-function loadPhysicalLabels(){
-  labelA = labelLoader.load(
-    './assets/Etereo_MIxtape_Etiqueta.png',
-    texture => {
-      labelMeshA = createPhysicalLabel(texture, 'A');
-      labelMeshA.visible = true;
-    },
-    undefined,
-    err => console.error('No se pudo cargar la etiqueta A.', err)
-  );
-
-  labelB = labelLoader.load(
-    './assets/Etereo_MIxtape_EtiquetaB.png',
-    texture => {
-      labelMeshB = createPhysicalLabel(texture, 'B');
-      labelMeshB.visible = true;
-    },
-    undefined,
-    err => console.error('No se pudo cargar la etiqueta B.', err)
-  );
-}
-
-function updatePhysicalLabelVisibility(){
-  // Both stickers are physical parts of the cassette. Depth testing and
-  // the cassette geometry naturally hide the sticker on the far side.
-  if(labelMeshA) labelMeshA.visible = true;
-  if(labelMeshB) labelMeshB.visible = true;
-}
-
-function resize(){
-  const w=host.clientWidth,h=host.clientHeight;
-  camera.aspect=w/h;
-  camera.updateProjectionMatrix();
-  renderer.setSize(w,h);
-}
-window.addEventListener('resize',resize,{passive:true});
-
-function materialize(obj){
-  obj.traverse(n=>{
-    if(!n.isMesh)return;
-    n.castShadow=true;
-    n.receiveShadow=true;
-    if(n.material && n.material.isMeshStandardMaterial){
-      n.material.color.set('#1d1a1c');
-      n.material.roughness=.74;
-      n.material.metalness=.035;
-    }else{
-      n.material=new THREE.MeshStandardMaterial({
-        color:'#1d1a1c',roughness:.74,metalness:.035
-      });
-    }
-  });
-}
-
-function frameModel(obj){
-  const box=new THREE.Box3().setFromObject(obj);
-  const size=box.getSize(new THREE.Vector3());
-  const center=box.getCenter(new THREE.Vector3());
-  obj.position.sub(center);
-
-  const maxDim=Math.max(size.x,size.y,size.z);
-  obj.scale.setScalar(92/maxDim);
-
-  obj.rotation.set(0,0,0);
-
-  // Optical centering: the physical cassette's visual mass sits slightly
-  // differently from its mathematical bounding-box center.
-  root.position.set(6.0, 2.2, 0);
-
-  camera.position.set(0,0,150);
-  camera.lookAt(0,0,0);
-  controls.target.set(0,0,0);
-  controls.update();
-}
-
-new GLTFLoader().load(
-  './assets/cassette_assembled.glb',
-  gltf=>{
-    model=gltf.scene;
-    root.add(model);
-    materialize(model);
-    frameModel(model);
-    loadPhysicalLabels();
-  },
-  undefined,
-  err=>console.error('No se pudo cargar cassette_assembled.glb',err)
-);
-
-let userDragging=false;
-controls.addEventListener('start',()=>{userDragging=true});
-controls.addEventListener('end',()=>{userDragging=false});
-
-const clock=new THREE.Clock();
-function animate(){
-  requestAnimationFrame(animate);
-  if(model && !flipping && !userDragging){
-    const t=clock.getElapsedTime();
-    root.position.y=2.2 + Math.sin(t*1.15)*1.35;
-    root.rotation.x=Math.sin(t*0.7)*0.032;
-    root.rotation.z=Math.cos(t*0.55)*0.016;
-  }
-  controls.update();
-  renderer.render(scene,camera);
-}
-animate();
 
 /* =========================
    MECHANICAL CLICK
@@ -1537,12 +1571,12 @@ function clickSound(strength=1){
 
 const startButton=document.getElementById('startButton');
 
-startButton.addEventListener('click',()=>{
+startButton?.addEventListener('click',()=>{
   clickSound(.9);
   document.body.classList.add('opened');
 
   setTimeout(()=>{
-    document.getElementById('listen').scrollIntoView({
+    document.getElementById('listen')?.scrollIntoView({
       behavior:'smooth',
       block:'center'
     });
@@ -1637,6 +1671,7 @@ const mixtapeData={
 };
 
 let currentSide='A';
+const isRemoteMode = new URLSearchParams(window.location.search).has('token');
 
 const trackList=document.getElementById('trackList');
 const sideTitle=document.getElementById('sideTitle');
@@ -1689,18 +1724,38 @@ function renderSide(side){
   });
 }
 
-sideToggleA?.addEventListener('click',()=>{
-  if(currentSide!=='A'){
-    rotateCassetteToSide('A');
+function rotateCassetteToSide(side){
+  currentSide = side;
+  clickSound(.72);
+  mxCard?.classList.toggle('is-side-b', side === 'B');
+  if (heroFlipBtn) {
+    heroFlipBtn.textContent = side === 'B' ? '↻ Voltear a Side A' : '↻ Voltear a Side B';
   }
+  if (!isRemoteMode) {
+    renderSide(side);
+  }
+}
+
+sideToggleA?.addEventListener('click',()=>{
+  if(currentSide!=='A') rotateCassetteToSide('A');
 });
 sideToggleB?.addEventListener('click',()=>{
-  if(currentSide!=='B'){
-    rotateCassetteToSide('B');
+  if(currentSide!=='B') rotateCassetteToSide('B');
+});
+mxScene?.addEventListener('click',()=>{
+  rotateCassetteToSide(currentSide==='A'?'B':'A');
+});
+mxScene?.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){
+    e.preventDefault();
+    rotateCassetteToSide(currentSide==='A'?'B':'A');
   }
 });
+heroFlipBtn?.addEventListener('click',()=>{
+  rotateCassetteToSide(currentSide==='A'?'B':'A');
+});
 
-if(!new URLSearchParams(window.location.search).has('token')){
+if(!isRemoteMode){
   renderSide('A');
 }
 
@@ -1730,50 +1785,15 @@ function closeListenPanel(){
   panel.classList.remove('open');
   panel.setAttribute('aria-hidden','true');
 }
-document.getElementById('closePanel').addEventListener('click',closeListenPanel);
-panel.addEventListener('click',e=>{if(e.target===panel)closeListenPanel()});
-
-/* =========================
-   CASSETTE FLIP
-   ========================= */
+document.getElementById('closePanel')?.addEventListener('click',closeListenPanel);
+panel?.addEventListener('click',e=>{if(e.target===panel)closeListenPanel()});
 
 const flipButton=document.getElementById('flipButton');
-
-function rotateCassetteToSide(side){
-  if(!model || flipping)return;
-  flipping=true;
-  clickSound(.75);
-
-  const start=model.rotation.y;
-  const end=side==='B' ? Math.PI : 0;
-  const duration=760;
-  const startAt=performance.now();
-
-  function step(now){
-    const t=Math.min(1,(now-startAt)/duration);
-    const eased=1-Math.pow(1-t,3);
-    model.rotation.y=start+(end-start)*eased;
-
-    if(t<1){
-      requestAnimationFrame(step);
-    }else{
-      currentSide=side;
-      updatePhysicalLabelVisibility();
-      renderSide(side);
-      flipping=false;
-      controls.update();
-    }
-  }
-  requestAnimationFrame(step);
-}
-
-flipButton.addEventListener('click',()=>{
+flipButton?.addEventListener('click',()=>{
   const next=currentSide==='A'?'B':'A';
   rotateCassetteToSide(next);
 });
-
-/* Keep the actual physical object as the source of truth.
-   The web experience may flip the model, but never changes its geometry. */
+})();
 </script>
 
 
@@ -2137,6 +2157,36 @@ flipButton.addEventListener('click',()=>{
           `ETÉREO · ${remoteMixtape.public_id}`;
       }
 
+      // Sync the physical cassette dynamic label with real customer data
+      const cFolioA = qs('#cassetteFolioA');
+      const cFolioB = qs('#cassetteFolioB');
+      const cTitleA = qs('#cassetteTitleA');
+      const cSubA = qs('#cassetteSubA');
+      const cTracksB = qs('#cassetteTracksB');
+      const cCard = qs('#mxCard');
+      if (cFolioA) cFolioA.textContent = remoteMixtape.public_id;
+      if (cFolioB) cFolioB.textContent = remoteMixtape.public_id;
+      if (cTitleA) cTitleA.textContent = `Para ${recipient}.`;
+      if (cSubA) {
+        cSubA.textContent = sender
+          ? `De ${sender} · ${tracks.length} canciones · NFC`
+          : `${tracks.length} canciones · 1 nota de voz · NFC`;
+      }
+      if (cCard && remoteMixtape.label_theme) {
+        cCard.dataset.labelTheme = remoteMixtape.label_theme;
+      }
+      if (cTracksB && remoteTracks.B.length) {
+        cTracksB.replaceChildren();
+        remoteTracks.B.slice(0, 3).forEach((t, idx) => {
+          const line = document.createElement('div');
+          const num = document.createElement('span');
+          num.textContent = String(Number(t.position) || idx + 1).padStart(2, '0');
+          line.appendChild(num);
+          line.appendChild(document.createTextNode(`${t.title || ''}${t.artist ? ' — ' + t.artist : ''}`));
+          cTracksB.appendChild(line);
+        });
+      }
+
       renderRemoteSide('A');
 
       if (remoteMixtape.voice_url) {
@@ -2164,11 +2214,13 @@ flipButton.addEventListener('click',()=>{
       const sideAButton = qs('#sideToggleA');
       const sideBButton = qs('#sideToggleB');
       const flipButton = qs('#flipButton');
+      const heroFlipBtnRemote = qs('#heroFlipBtn');
+      const mxSceneRemote = qs('#mxScene');
 
       const repaintAfterPhysicalFlip = side => {
         window.setTimeout(() => {
           renderRemoteSide(side);
-        }, 820);
+        }, 120);
       };
 
       sideAButton?.addEventListener('click', () => {
@@ -2179,11 +2231,13 @@ flipButton.addEventListener('click',()=>{
         repaintAfterPhysicalFlip('B');
       });
 
-      flipButton?.addEventListener('click', () => {
-        const next =
-          currentRemoteSide === 'A' ? 'B' : 'A';
+      const toggleRemoteSide = () => {
+        const next = currentRemoteSide === 'A' ? 'B' : 'A';
         repaintAfterPhysicalFlip(next);
-      });
+      };
+      flipButton?.addEventListener('click', toggleRemoteSide);
+      heroFlipBtnRemote?.addEventListener('click', toggleRemoteSide);
+      mxSceneRemote?.addEventListener('click', toggleRemoteSide);
 
       /*
        * Prevent the hardcoded demo audio from conflicting with the real voice.
